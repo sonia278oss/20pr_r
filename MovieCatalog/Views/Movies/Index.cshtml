@@ -1,0 +1,62 @@
+﻿@model IEnumerable<MovieCatalog.Models.Movie>
+
+@{
+    ViewData["Title"] = "Список фильмов";
+}
+
+<h1 class="mb-4">🎬 Список фильмов</h1>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show success-message" role="alert">
+        ✅ @TempData["SuccessMessage"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+}
+
+<p>
+    <a asp-action="Add" class="btn btn-primary">➕ Добавить фильм</a>
+</p>
+
+<div class="table-responsive">
+    <table class="table table-striped table-hover table-bordered movie-table">
+        <thead class="table-dark">
+            <tr>
+                <th>ID</th>
+                <th>Название</th>
+                <th>Жанр</th>
+                <th>Год</th>
+                <th>⭐ Рейтинг</th>
+                <th>Действия</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var movie in Model)
+            {
+                <tr>
+                    <td>@movie.Id</td>
+                    <td><strong>@movie.Title</strong></td>
+                    <td>@movie.Genre</td>
+                    <td>@movie.Year</td>
+                    <td>
+                        <span class="badge bg-warning text-dark">
+                            ⭐ @movie.Rating.ToString("0.0")
+                        </span>
+                    </td>
+                    <td>
+                        <a asp-action="Details" asp-route-id="@movie.Id" class="btn btn-sm btn-info">
+                            📄 Подробнее
+                        </a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">
+        📭 В каталоге пока нет фильмов. Нажмите "Добавить фильм", чтобы создать первый!
+    </div>
+}

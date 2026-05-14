@@ -1,0 +1,62 @@
+﻿@model MovieCatalog.ViewModels.MovieViewModel
+
+@{
+    ViewData["Title"] = "Добавление фильма";
+}
+
+<h1 class="mb-4">➕ Добавить новый фильм</h1>
+
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="Add" method="post">
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+            <div class="mb-3">
+                <label asp-for="Title" class="form-label fw-bold"></label>
+                <input asp-for="Title" class="form-control" placeholder="Например: Матрица" />
+                <span asp-validation-for="Title" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Genre" class="form-label fw-bold"></label>
+                <input asp-for="Genre" class="form-control" placeholder="Например: Фантастика" />
+                <span asp-validation-for="Genre" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Year" class="form-label fw-bold"></label>
+                <input asp-for="Year" class="form-control" placeholder="Например: 1999" />
+                <span asp-validation-for="Year" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Rating" class="form-label fw-bold"></label>
+                <input asp-for="Rating" class="form-control" step="0.1" placeholder="Например: 8.5" />
+                <span asp-validation-for="Rating" class="text-danger"></span>
+                <div class="form-text">Оценка от 0 до 10 (можно с десятыми)</div>
+            </div>
+
+            <div class="mt-4">
+                <button type="submit" class="btn btn-success">💾 Сохранить фильм</button>
+                <a asp-action="Index" class="btn btn-secondary">⬅ Назад к списку</a>
+            </div>
+        </form>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card bg-light">
+            <div class="card-body">
+                <h5 class="card-title">ℹ️ Примеры фильмов</h5>
+                <ul class="list-unstyled">
+                    <li>🎬 <strong>Начало</strong> — Фантастика (2010) ⭐ 8.8</li>
+                    <li>🎬 <strong>Побег из Шоушенка</strong> — Драма (1994) ⭐ 9.3</li>
+                    <li>🎬 <strong>Криминальное чтиво</strong> — Криминал (1994) ⭐ 8.9</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
